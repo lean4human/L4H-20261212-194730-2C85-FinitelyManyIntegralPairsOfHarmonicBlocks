@@ -32,8 +32,8 @@
         "locator": "Section 4, Unit Fractions, printed p. 34 (PDF p. 30), paragraph beginning “Suppose we let”. Finiteness for two intervals.",
         "path": "README.md",
         "prior_credit": "Erdős and Graham posed the finiteness questions. Their book gives no resolution of this claim. Ritvik Nayak’s May 2026 note proves finiteness for intersecting pairs and gives necessary conditions for disjoint pairs. Formal Conjectures records the statement with a placeholder proof.",
-        "revision": "0f844a9d0f424071bace63ca1d7a675f8ee4d382",
-        "sha256": "3666b30b8029639dc0dfb1c922a29dac6f31b008ff712af94f1be68f0e756b85"
+        "revision": "1c86dff68956917d25a7a670529b4341ba5a3607",
+        "sha256": "81f63310e0162d3ea23cb131231fcc8829faad111f0a7aa7dc0ef045f3256f7b"
       },
       "state": "preparing",
       "target_digest": "58e557e6ce1e883e9b0f5a8f9cc35276bcf0bf9cb600d81e9adf3c4f9aa44d71"
