@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Forgetting the order identifies two distinct orderings of unequal intervals and has a one-element fiber for identical intervals.",
+      "clause": "finite-pairs",
+      "conclusion": "Set.Finite asserts that the set of qualifying ordered interval pairs has finitely many elements.",
+      "definitions": "A function from Fin 2 to endpoint pairs encodes the two intervals in an ordered pair.",
+      "dependencies": "The finiteness assertion uses Mathlib's Set.Finite on the endpoint-function type.",
+      "hypotheses": "A qualifying function must give a valid interval at each slot and an integral rational reciprocal total.",
+      "nonvacuity": "The pair with both slots equal to the singleton at one belongs to the set and has total two.",
+      "quantifiers": "The comprehension ranges over every function from Fin 2 to pairs of natural endpoints, and finiteness applies to all qualifying functions together.",
+      "scope_and_credit": "This is the two-interval conjecture in Erdős and Graham's 1980 monograph, catalogued by Bloom as Erdős Problem 288.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints yield a singleton, and zero lower endpoints and reversed endpoints violate the respective inequalities.",
+      "clause": "positive-endpoints",
+      "conclusion": "Each allowed endpoint pair specifies a finite nonempty interval of positive integers.",
+      "definitions": "The first and second projections give the lower and upper endpoints of each interval, respectively.",
+      "dependencies": "Natural-number comparison supplies the two inequalities, and Finset.Icc uses the same order.",
+      "hypotheses": "The lower endpoint is strictly positive and is at most the upper endpoint.",
+      "nonvacuity": "The endpoint pairs from one to one and from one to two both satisfy the inequalities.",
+      "quantifiers": "The universal quantifier requires the endpoint inequalities for each of the two slots.",
+      "scope_and_credit": "The endpoint inequalities express the natural domain of the reciprocal block defined on printed page 34 of the monograph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints contribute, and an interval with equal endpoints contributes a single reciprocal.",
+      "clause": "inclusive-harmonic-sum",
+      "conclusion": "Reindexing the inner sum by subtracting the lower endpoint gives Erdős and Graham's sum over offsets from zero through the difference of the endpoints.",
+      "definitions": "Finset.Icc lists the closed interval, and the inner summand is the rational reciprocal of its index.",
+      "dependencies": "Finset.Icc and Finset.sum provide the inclusive index set and finite addition in the rational numbers.",
+      "hypotheses": "The positive lower endpoint ensures each denominator in the inner sum is positive.",
+      "nonvacuity": "The block from three to six contains four terms and totals nineteen twentieths.",
+      "quantifiers": "For each slot, the inner finite sum ranges over every natural number between the two endpoints inclusively.",
+      "scope_and_credit": "The summand and index bounds are those in the monograph's harmonic block definition immediately before the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two copies of the singleton at two contribute a half each, and intervals from one to two and from two to two share their endpoint at two.",
+      "clause": "interval-multiplicity",
+      "conclusion": "A denominator in the intersection contributes twice, and a denominator in exactly one interval contributes once.",
+      "definitions": "The total is the sum of two separate harmonic blocks. The coefficient of each reciprocal in the total equals the number of slots whose interval contains its denominator.",
+      "dependencies": "Finset.univ enumerates the slots of Fin 2, and the inner Finset.Icc is evaluated separately within each slot.",
+      "hypotheses": "The two interval choices are independent subject to their individual endpoint inequalities.",
+      "nonvacuity": "The coincident singleton pair at two has total one, and the intersecting pair from one to two and from two to two has total two.",
+      "quantifiers": "The outer finite sum visits each of the two slots exactly once, even when those slots contain the same interval.",
+      "scope_and_credit": "The weighting follows from the original sum of two blocks and agrees with the multiplicity used in Nayak's Theorem 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative integers cannot equal the positive sum, and pairs with nonintegral rational totals fail the equality for every integer witness.",
+      "clause": "integral-total",
+      "conclusion": "Equality to the rational image of an integer expresses the monograph's integrality condition and is equivalent here to equality to a positive natural number.",
+      "definitions": "The reciprocal total is computed in the rational numbers, and the witness is mapped into the rational numbers by the integer coercion.",
+      "dependencies": "Rational arithmetic gives exact sums, and the standard integer embedding interprets the integrality witness.",
+      "hypotheses": "Both blocks are nonempty and every summand is positive, so the total is strictly positive.",
+      "nonvacuity": "The intervals from three to six and from twenty to twenty have total one, while the singletons at one and two have total three halves.",
+      "quantifiers": "For each valid endpoint function, the membership condition asks for an integer witness for the entire sum.",
+      "scope_and_credit": "The condition is posed by Erdős and Graham. Bloom records the equivalent natural-number condition, and the fixed Formal Conjectures declaration erdos_288 uses a positive integer witness and a placeholder proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2eb41955f810b80f9f4b627df73d1ac0afb589ca852c6975cec762ef13f29334",
+  "repository": "lean4human/L4H-20261212-194730-2C85-FinitelyManyIntegralPairsOfHarmonicBlocks",
+  "reviewer_operation": "site-review-yD2dL7Lj8JB0EqtSg0nT3kciuB7nrIay6gf_a4YmeNk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first two sentences of the paragraph beginning “Suppose we let” on printed page 34 of Erdős and Graham's 1980 monograph define each harmonic block by summing reciprocals from offset zero through the difference of its endpoints and then conjecture that the sum of two such blocks is an integer only finitely often. Reindexing by the lower endpoint gives exactly the positive inclusive intervals in the frozen manuscript. The second block has its own endpoint pair, and summing the blocks separately retains both contributions of each shared denominator. The integrality test is equivalent to Bloom's natural-number formulation because each block is positive. The two orderings of a pair yield the same total, so the fibers from ordered pairs to unordered pairs have size at most two and finiteness is equivalent in both formulations. The target thus decides precisely the two-block claim. The paragraph also discusses a singleton restriction and an arbitrary number of blocks, and those claims have separate quantifier scopes. Nayak's May 2026 note establishes the intersecting case in Theorem 3.2 and gives necessary conditions in the disjoint case, so the cited note provides partial progress on the full set.",
+  "source_digest": "81f63310e0162d3ea23cb131231fcc8829faad111f0a7aa7dc0ef045f3256f7b",
+  "target_id": "proposition"
+}

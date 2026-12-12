@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there only finitely many ordered pairs of intervals $(I_1,I_2)$ satisfying the condition below?",
+      "id": "finite-pairs",
+      "lean_fragment": "Set.Finite { I : Fin 2 → ℕ × ℕ |",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each interval is a finite, nonempty interval of positive integers $[a,b]=\\{a,a+1,\\ldots,b\\}$, where $1\\le a\\le b$.",
+      "id": "positive-endpoints",
+      "lean_fragment": "(∀ j, 0 < (I j).1 ∧ (I j).1 ≤ (I j).2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $H([a,b])=\\sum_{n=a}^{b}1/n$.",
+      "id": "inclusive-harmonic-sum",
+      "lean_fragment": "(Finset.Icc (I j).1 (I j).2).sum (fun n => (1 : ℚ) / (n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Intervals are indexed and may overlap or coincide. A denominator in more than one interval contributes once per interval.",
+      "id": "interval-multiplicity",
+      "lean_fragment": "Finset.univ.sum (fun j : Fin 2 =>\n      (Finset.Icc (I j).1 (I j).2).sum (fun n => (1 : ℚ) / (n : ℚ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH(I_1)+H(I_2)\\in\\mathbb{Z}\n$$",
+      "id": "integral-total",
+      "lean_fragment": "∃ z : ℤ,\n    Finset.univ.sum (fun j : Fin 2 =>\n      (Finset.Icc (I j).1 (I j).2).sum (fun n => (1 : ℚ) / (n : ℚ))) = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c86dff68956917d25a7a670529b4341ba5a3607",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement encodes the two intervals by their endpoints, adds their reciprocal sums in exact rational arithmetic, and asks whether the set of qualifying pairs is finite.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the finiteness question in their 1980 monograph. Thomas F. Bloom catalogues it as Erdős Problem 288. Ritvik Nayak classified the intersecting cases and derived necessary conditions for disjoint intervals in his May 2026 note. The Formal Conjectures project records the question with a placeholder proof.",
+      "motivation": "Each interval contributes a positive rational sum of unit fractions. Adding two such sums can give an integer, and the question asks how often this can happen as all four endpoints vary.",
+      "statement": "Are there only finitely many ordered pairs of intervals $(I_1,I_2)$ satisfying the condition below?\n\n$$\nH(I_1)+H(I_2)\\in\\mathbb{Z}\n$$",
+      "title": "Erdős and Graham’s conjecture on integral sums of two harmonic blocks"
+    },
+    "zh": {
+      "contribution": "Lean 用端点表示两段区间，以精确的有理数运算相加两段倒数和，并询问满足整值条件的区间对是否只有有限多个。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在一九八零年的专著中提出这个有限性问题。托马斯·布卢姆将它编为埃尔德什问题第二百八十八题。里特维克·纳亚克在二零二六年五月的研究笔记中分类了相交情形，并给出了不相交情形的必要条件。Formal Conjectures 项目收录了命题，证明处使用占位符。",
+      "motivation": "每个区间内的单位分数相加得到一个正有理数。两个这样的和可以恰好相加成整数，原题问四个端点变化时，这种情形是否只有有限多个。",
+      "statement": "满足下列条件的有序区间对 $(I_1,I_2)$ 是否只有有限多个？\n\n$$\nH(I_1)+H(I_2)\\in\\mathbb{Z}\n$$",
+      "title": "埃尔德什和格雷厄姆的两段调和和整值有限性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-194730-2C85-FinitelyManyIntegralPairsOfHarmonicBlocks",
+  "review_scope": {
+    "boundary_cases": "Equal endpoints give a singleton. The same interval can occupy both slots. When two intervals share an endpoint or a larger subinterval, each shared denominator appears in both sums. A lower endpoint of zero or a lower endpoint greater than the upper endpoint violates the membership predicate.",
+    "correspondence": {
+      "conclusion": "The set of all ordered interval pairs whose total equals the rational image of some integer is finite. The existential integer witness belongs to the membership predicate of that single set.",
+      "correspondence": "Counting ordered pairs preserves the original finiteness question because each unordered pair, with repetition allowed, gives one ordered pair on the diagonal and two off it. Each common denominator contributes one summand from each interval. Every total is positive, so the integer condition agrees with Bloom's natural-number condition and the positive-integer condition in the fixed upstream declaration.",
+      "definitions": "A valid pair of natural endpoints determines a unique nonempty closed interval of positive integers, and its harmonic sum is the rational sum of the reciprocals of its members. The two slots of Fin 2 distinguish the two intervals.",
+      "hypotheses": "For each slot, the lower endpoint is positive and at most the upper endpoint. The two endpoint pairs can be chosen independently, so equality, nesting, overlap, and disjointness are all allowed.",
+      "reviewer": "site-review-yD2dL7Lj8JB0EqtSg0nT3kciuB7nrIay6gf_a4YmeNk",
+      "scope": "The target captures the two-interval finiteness claim in the paragraph beginning “Suppose we let”. The singleton refinement and the speculation for arbitrary numbers of intervals are distinct questions. The cited May 2026 note supplies the intersecting classification and restrictions for disjoint pairs.",
+      "source_statement": "In Section 4 on unit fractions of the 1980 monograph, printed page 34 and PDF page 30, Erdős and Graham define the sum from offset zero through the difference of the endpoints. They conjecture that the sum of two such expressions is an integer only finitely often. Bloom catalogues the two-interval claim as Erdős Problem 288."
+    },
+    "dependencies": "The frozen declaration imports Mathlib for finite sets, finite sums, closed intervals on the natural numbers, rational arithmetic, and integer coercions. The fixed Formal Conjectures declaration provides a statement comparison and contains a placeholder proof. Nayak's Theorem 3.2 gives the intersecting classification, and Sections 4 and 18 describe restrictions and the remaining disjoint question.",
+    "domains": "The endpoints lie in the natural numbers, with the hypotheses restricting them to positive integers. Reciprocals and finite sums are taken in the rational numbers, and the witness is an integer coerced to a rational number.",
+    "nonvacuity": "Taking the first interval from one to two and the second to be the singleton at two yields a total of two. Taking the intervals from three to six and from twenty to twenty yields a total of one.",
+    "preparer": "site-publication-1c86dff68956917d25a7a670529b4341ba5a3607",
+    "reviewer": "site-review-yD2dL7Lj8JB0EqtSg0nT3kciuB7nrIay6gf_a4YmeNk",
+    "source_sha256": "81f63310e0162d3ea23cb131231fcc8829faad111f0a7aa7dc0ef045f3256f7b",
+    "target_digest": "58e557e6ce1e883e9b0f5a8f9cc35276bcf0bf9cb600d81e9adf3c4f9aa44d71"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 4, Unit Fractions, printed p. 34 (PDF p. 30), paragraph beginning “Suppose we let”. Finiteness for two intervals.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed the finiteness questions. Their book gives no resolution of this claim. Ritvik Nayak’s May 2026 note proves finiteness for intersecting pairs and gives necessary conditions for disjoint pairs. Formal Conjectures records the statement with a placeholder proof.",
+    "revision": "1c86dff68956917d25a7a670529b4341ba5a3607",
+    "sha256": "81f63310e0162d3ea23cb131231fcc8829faad111f0a7aa7dc0ef045f3256f7b"
+  },
+  "source_digest": "81f63310e0162d3ea23cb131231fcc8829faad111f0a7aa7dc0ef045f3256f7b",
+  "sources": {
+    "README.md": {
+      "sha256": "81f63310e0162d3ea23cb131231fcc8829faad111f0a7aa7dc0ef045f3256f7b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nSet.Finite { I : Fin 2 → ℕ × ℕ |\n  (∀ j, 0 < (I j).1 ∧ (I j).1 ≤ (I j).2) ∧\n  ∃ z : ℤ,\n    Finset.univ.sum (fun j : Fin 2 =>\n      (Finset.Icc (I j).1 (I j).2).sum (fun n => (1 : ℚ) / (n : ℚ))) = (z : ℚ) }\n)\n",
+    "state": "preparing",
+    "target_digest": "58e557e6ce1e883e9b0f5a8f9cc35276bcf0bf9cb600d81e9adf3c4f9aa44d71"
+  },
+  "target_id": "proposition"
+}
