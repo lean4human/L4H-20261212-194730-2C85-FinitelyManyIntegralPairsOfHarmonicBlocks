@@ -24,6 +24,30 @@
           "value": "形式化解答将确定两段连续单位分数之和恰为整数的情形是否只有有限多个。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal endpoints give a singleton. The same interval can occupy both slots. When two intervals share an endpoint or a larger subinterval, each shared denominator appears in both sums. A lower endpoint of zero or a lower endpoint greater than the upper endpoint violates the membership predicate.",
+        "correspondence": {
+          "conclusion": "The set of all ordered interval pairs whose total equals the rational image of some integer is finite. The existential integer witness belongs to the membership predicate of that single set.",
+          "correspondence": "Counting ordered pairs preserves the original finiteness question because each unordered pair, with repetition allowed, gives one ordered pair on the diagonal and two off it. Each common denominator contributes one summand from each interval. Every total is positive, so the integer condition agrees with Bloom's natural-number condition and the positive-integer condition in the fixed upstream declaration.",
+          "definitions": "A valid pair of natural endpoints determines a unique nonempty closed interval of positive integers, and its harmonic sum is the rational sum of the reciprocals of its members. The two slots of Fin 2 distinguish the two intervals.",
+          "hypotheses": "For each slot, the lower endpoint is positive and at most the upper endpoint. The two endpoint pairs can be chosen independently, so equality, nesting, overlap, and disjointness are all allowed.",
+          "reviewer": "site-review-yD2dL7Lj8JB0EqtSg0nT3kciuB7nrIay6gf_a4YmeNk",
+          "scope": "The target captures the two-interval finiteness claim in the paragraph beginning “Suppose we let”. The singleton refinement and the speculation for arbitrary numbers of intervals are distinct questions. The cited May 2026 note supplies the intersecting classification and restrictions for disjoint pairs.",
+          "source_statement": "In Section 4 on unit fractions of the 1980 monograph, printed page 34 and PDF page 30, Erdős and Graham define the sum from offset zero through the difference of the endpoints. They conjecture that the sum of two such expressions is an integer only finitely often. Bloom catalogues the two-interval claim as Erdős Problem 288."
+        },
+        "dependencies": "The frozen declaration imports Mathlib for finite sets, finite sums, closed intervals on the natural numbers, rational arithmetic, and integer coercions. The fixed Formal Conjectures declaration provides a statement comparison and contains a placeholder proof. Nayak's Theorem 3.2 gives the intersecting classification, and Sections 4 and 18 describe restrictions and the remaining disjoint question.",
+        "domains": "The endpoints lie in the natural numbers, with the hypotheses restricting them to positive integers. Reciprocals and finite sums are taken in the rational numbers, and the witness is an integer coerced to a rational number.",
+        "evidence": {
+          "audit_sha256": "eadad9edd4c176a8445efa0b56e6e5491f7131a5d9712efe0e85a7594f66fc86",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2eb41955f810b80f9f4b627df73d1ac0afb589ca852c6975cec762ef13f29334"
+        },
+        "nonvacuity": "Taking the first interval from one to two and the second to be the singleton at two yields a total of two. Taking the intervals from three to six and from twenty to twenty yields a total of one.",
+        "preparer": "site-publication-1c86dff68956917d25a7a670529b4341ba5a3607",
+        "reviewer": "site-review-yD2dL7Lj8JB0EqtSg0nT3kciuB7nrIay6gf_a4YmeNk",
+        "source_sha256": "81f63310e0162d3ea23cb131231fcc8829faad111f0a7aa7dc0ef045f3256f7b",
+        "target_digest": "58e557e6ce1e883e9b0f5a8f9cc35276bcf0bf9cb600d81e9adf3c4f9aa44d71"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "1c86dff68956917d25a7a670529b4341ba5a3607",
         "sha256": "81f63310e0162d3ea23cb131231fcc8829faad111f0a7aa7dc0ef045f3256f7b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58e557e6ce1e883e9b0f5a8f9cc35276bcf0bf9cb600d81e9adf3c4f9aa44d71"
     }
   }
